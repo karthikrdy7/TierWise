@@ -1,5 +1,7 @@
 file_size_mb,file_type,total_accesses,accesses_7d,accesses_30d,accesses_90d,days_since_last_access,upload_age_days,accesses_previous_7d,access_trend,accessed_next_7d
-5,PDF,100,20,50,90,1,120,10,10,1
+
 500,MP4,10,0,2,8,45,200,1,-1,0
 2,DOCX,60,15,30,50,2,60,5,10,1
 700,MP4,0,0,0,0,120,300,0,0,0
+10,TXT,50,5,15,25,3,90,2,5,1
+5,PNG,50,20,50,90,1,120,10,10,1
