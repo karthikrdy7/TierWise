@@ -9,3 +9,5 @@ python-dotenv
 
 psycopg[binary]
 boto3
+
+xgboost

@@ -1,0 +1,14 @@
+{
+    "Logistic Regression": {
+        "mean_roc_auc": 0.8721247874149659,
+        "std_roc_auc": 0.030124336262855607
+    },
+    "Random Forest": {
+        "mean_roc_auc": 0.870099484050377,
+        "std_roc_auc": 0.027784959895770768
+    },
+    "XGBoost": {
+        "mean_roc_auc": 0.8603355108935465,
+        "std_roc_auc": 0.025566171618347712
+    }
+}

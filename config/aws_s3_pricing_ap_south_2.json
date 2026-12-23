@@ -1,0 +1,50 @@
+
+{
+  "provider": "AWS",
+  "service": "Amazon S3",
+  "region": "ap-south-2",
+  "region_name": "Asia Pacific (Hyderabad)",
+  "currency": "USD",
+  "pricing_snapshot": "2026-12-23",
+  "planning_horizon_days": 90,
+  "assumed_retention_days": 180,
+  "max_restore_delay_hours": 12,
+
+  "tiers": {
+    "HOT": {
+      "storage_class": "STANDARD",
+      "storage_per_gib_month": 0.025,
+      "retrieval_per_gib": 0.0,
+      "get_request_per_1000": 0.00040,
+      "transition_request_per_1000": 0.0,
+      "minimum_storage_days": 0,
+      "minimum_billable_size_gib": 0,
+      "object_overhead_gib": 0,
+      "restore_delay_hours": 0
+    },
+
+    "COOL": {
+      "storage_class": "STANDARD_IA",
+      "storage_per_gib_month": 0.0138,
+      "retrieval_per_gib": 0.01,
+      "get_request_per_1000": 0.001,
+      "transition_request_per_1000": 0.01,
+      "minimum_storage_days": 30,
+      "minimum_billable_size_gib": 0.0001220703,
+      "object_overhead_gib": 0,
+      "restore_delay_hours": 0
+    },
+
+    "COLD": {
+      "storage_class": "GLACIER",
+      "storage_per_gib_month": 0.0045,
+      "retrieval_per_gib": 0.012,
+      "get_request_per_1000": 0.0004,
+      "transition_request_per_1000": 0.036,
+      "minimum_storage_days": 90,
+      "minimum_billable_size_gib": 0,
+      "object_overhead_gib": 0.00003815,
+      "restore_delay_hours": 12
+    }
+  }
+}

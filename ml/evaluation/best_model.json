@@ -1,0 +1,8 @@
+{
+    "model": "Logistic Regression",
+    "selection_metric": "5-fold training ROC-AUC",
+    "cross_validation_roc_auc": {
+        "mean_roc_auc": 0.8721247874149659,
+        "std_roc_auc": 0.030124336262855607
+    }
+}
