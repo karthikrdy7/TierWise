@@ -36,3 +36,5 @@ reports/generated/
 .pytest_cache/
 .coverage
 htmlcov/
+
+!.env.example

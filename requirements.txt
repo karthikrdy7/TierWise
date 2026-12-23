@@ -7,3 +7,5 @@ jupyter
 pytest
 python-dotenv
 
+psycopg[binary]
+boto3
