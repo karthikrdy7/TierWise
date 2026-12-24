@@ -1,0 +1,5 @@
+activity_group,files,actual_events,predicted_events,MAE,bias_percent
+INACTIVE,67,0.0,73.66,1.0994,0.0
+LOW,50,86.0,92.92,0.9633,8.05
+MEDIUM,46,240.0,178.47,2.5303,-25.64
+HIGH,37,766.0,735.43,2.8066,-3.99
