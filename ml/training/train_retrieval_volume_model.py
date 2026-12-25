@@ -162,15 +162,18 @@ baseline_gib = (
 # --------------------------------------------------
 # 7. TRAIN / TEST SPLIT
 # --------------------------------------------------
+# --------------------------------------------------
+# 7. TRAIN / TEST SPLIT
+# --------------------------------------------------
 
-X_train, X_test, y_train, y_test, occurrence_train, occurrence_test, baseline_train, baseline_test = train_test_split(
+X_train, X_test, y_train, y_test, baseline_train, baseline_test = train_test_split(
     X,
-    y_volume,
-    y_occurrence,
+    y,
     baseline_gib,
     test_size=0.20,
     random_state=42
 )
+
 
 actual_gib = np.expm1(y_test.to_numpy())
 

@@ -169,6 +169,26 @@ baseline_gib = (
 )
 
 
+
+# --------------------------------------------------
+# 8. PREPROCESSING
+# --------------------------------------------------
+
+numeric_transformer = Pipeline([
+    ("imputer", SimpleImputer(strategy="median")),
+    ("scaler", StandardScaler())
+])
+
+categorical_transformer = Pipeline([
+    ("imputer", SimpleImputer(strategy="most_frequent")),
+    ("onehot", OneHotEncoder(handle_unknown="ignore"))
+])
+
+preprocessor = ColumnTransformer([
+    ("numeric", numeric_transformer, numeric_features),
+    ("categorical", categorical_transformer, categorical_features)
+])
+
 # --------------------------------------------------
 # 6. TRAIN / TEST SPLIT
 # --------------------------------------------------
@@ -202,12 +222,12 @@ print(
 # 7. LOAD EXISTING ACCESS MODEL
 # --------------------------------------------------
 
-# --------------------------------------------------
-# TRAIN OCCURRENCE CLASSIFIER — STAGE 1
+## --------------------------------------------------
+# 7. TRAIN OCCURRENCE CLASSIFIER — STAGE 1
 # --------------------------------------------------
 
 occurrence_model = Pipeline([
-    ("preprocessor", clone(preprocessor)),
+    ("preprocessor", preprocessor),
     ("classifier", LogisticRegression(
         max_iter=2000,
         class_weight="balanced",
@@ -215,16 +235,13 @@ occurrence_model = Pipeline([
     ))
 ])
 
-# Train ONLY on the training files.
 occurrence_model.fit(
     X_train,
     occurrence_train.astype(int)
 )
 
-# Predict probabilities on unseen test files.
 access_probabilities = occurrence_model.predict_proba(X_test)[:, 1]
 
-# Save the independently trained occurrence classifier.
 joblib.dump(
     occurrence_model,
     MODEL_DIR / "two_stage_occurrence_model.joblib"
@@ -232,25 +249,6 @@ joblib.dump(
 
 print("\nOccurrence classifier trained.")
 print("Access probabilities generated.")
-# --------------------------------------------------
-# 8. PREPROCESSING
-# --------------------------------------------------
-
-numeric_transformer = Pipeline([
-    ("imputer", SimpleImputer(strategy="median")),
-    ("scaler", StandardScaler())
-])
-
-categorical_transformer = Pipeline([
-    ("imputer", SimpleImputer(strategy="most_frequent")),
-    ("onehot", OneHotEncoder(handle_unknown="ignore"))
-])
-
-preprocessor = ColumnTransformer([
-    ("numeric", numeric_transformer, numeric_features),
-    ("categorical", categorical_transformer, categorical_features)
-])
-
 
 # --------------------------------------------------
 # 9. TRAIN CONDITIONAL VOLUME MODEL
